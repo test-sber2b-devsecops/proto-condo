@@ -19,7 +19,7 @@ jobs:
         with:
           owner: test-sber2b-devsecops
           repository: proto-private-repo
-          workflow: .github/workflows/flow.yml
+          workflow: flow.yml
           ref: main
           token: ${{ secrets.PRIVATE_DISPATCH_TOKEN }}
           inputs: |
