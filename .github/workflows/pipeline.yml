@@ -2,6 +2,7 @@ name: Build, Scan, QG, Deploy
 
 on:
   pull_request_target:
+    types: [opened, synchronize, reopened]
 
 jobs:
   build:
