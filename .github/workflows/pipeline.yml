@@ -10,6 +10,7 @@ jobs:
       - name: Build
         run: echo "Building ${{ github.event.pull_request.head.sha }}"
 
+  
   test-scan-and-qg:
     needs: build
     runs-on: [self-hosted, devsecops]
