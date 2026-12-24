@@ -25,6 +25,7 @@ jobs:
           inputs: |
             {"target_sha": "${{ github.event.pull_request.head.sha }}"}
 
+  
   deploy:
     needs: test-scan-and-qg
     runs-on: [self-hosted, devsecops]
