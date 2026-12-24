@@ -18,13 +18,12 @@ jobs:
       - name: Run private scan and QG
         uses: shopware/github-actions/downstream@main
         with:
-          owner: test-sber2b-devsecops
-          repository: proto-private-repo
-          workflow: .github/workflows/flow.yml
+          repo: test-sber2b-devsecops/proto-private-repo
+          workflow: flow.yml
           ref: main
           token: ${{ secrets.PRIVATE_DISPATCH_TOKEN }}
-          inputs: |
-            {"target_sha": "${{ github.event.pull_request.head.sha }}"}
+          env: |
+            TARGET_SHA=${{ github.event.pull_request.head.sha }}
 
   
   deploy:
