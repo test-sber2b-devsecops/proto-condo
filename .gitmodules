@@ -1,0 +1,6 @@
+[submodule "apps/submodule-1"]
+	path = apps/submodule-1
+	url = https://github.com/test-sber2b-devsecops/test-submodule.git
+[submodule "apps/submodule-2"]
+	path = apps/submodule-2
+	url = https://github.com/test-sber2b-devsecops/test-submodule-2.git
