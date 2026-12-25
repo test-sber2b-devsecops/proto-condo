@@ -10,6 +10,7 @@ jobs:
       - name: Build
         run: echo "Building ${{ github.event.pull_request.head.sha }}"
 
+  
   test-scan-and-qg:
     needs: build
     runs-on: [self-hosted, devsecops]
@@ -17,13 +18,12 @@ jobs:
       - name: Run private scan and QG
         uses: shopware/github-actions/downstream@main
         with:
-          owner: test-sber2b-devsecops
-          repository: proto-private-repo
+          repo: test-sber2b-devsecops/proto-private-repo
           workflow: flow.yml
           ref: main
           token: ${{ secrets.PRIVATE_DISPATCH_TOKEN }}
-          inputs: |
-            {"target_sha": "${{ github.event.pull_request.head.sha }}"}
+          env: |
+            TARGET_SHA=${{ github.event.pull_request.head.sha }}
 
   deploy:
     needs: test-scan-and-qg
